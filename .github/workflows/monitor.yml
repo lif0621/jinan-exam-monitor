@@ -1,0 +1,20 @@
+name: 济南公考事业编公告监控
+on:
+  schedule:
+    - cron: '0 1 * * *'   # 每天 UTC 1:00，即北京时间上午 9:00
+  workflow_dispatch:        # 允许手动点击运行测试
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install requests beautifulsoup4
+      - run: python monitor.py
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
